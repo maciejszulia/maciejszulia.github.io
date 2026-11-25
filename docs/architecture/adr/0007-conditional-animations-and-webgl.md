@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted (2026-11-25, branch `redesign-2026-11-25`).
+Accepted (2026-11-25).
 
 ## Context
 

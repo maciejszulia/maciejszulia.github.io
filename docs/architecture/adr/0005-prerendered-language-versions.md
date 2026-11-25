@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted (2026-11-25, branch `redesign-2026-11-25`). Supersedes [ADR 0002](0002-vite-react-typescript-spa.md) and [ADR 0004](0004-theme-class-and-localstorage.md).
+Accepted (2026-11-25). Supersedes [ADR 0002](0002-vite-react-typescript-spa.md) and [ADR 0004](0004-theme-class-and-localstorage.md).
 
 ## Context
 
