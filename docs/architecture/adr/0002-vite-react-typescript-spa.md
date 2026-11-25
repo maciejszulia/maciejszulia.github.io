@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted (commit `bf2659a`).
+Superseded by [ADR 0005](0005-prerendered-language-versions.md) (prerendered pages) and [ADR 0006](0006-tailwind-css-4-instead-of-sass.md) (Tailwind CSS instead of SCSS) on 2026-11-25. Previously accepted (commit `bf2659a`).
 
 ## Context
 

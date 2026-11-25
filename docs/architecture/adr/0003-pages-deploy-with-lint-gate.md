@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted (workflow added in `f18b48a`; lint step added in `2002518`).
+Accepted (workflow added in `f18b48a`; lint step added in `2002518`). Amended on 2026-11-25: a `Test` step runs `npm test` after the build.
 
 ## Context
 

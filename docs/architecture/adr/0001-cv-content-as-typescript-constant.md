@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted (commit `bf2659a`; content updated in `6300cbf`, `346df24`, `7e72f25`).
+Accepted (commit `bf2659a`; content updated in `6300cbf`, `346df24`, `7e72f25`). Amended on 2026-11-25: the content moved from `cvData` in `src/App.tsx` to `src/content.ts`, with an `en` and a `pl` version ([ADR 0005](0005-prerendered-language-versions.md)).
 
 ## Context
 

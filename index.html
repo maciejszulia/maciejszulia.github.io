@@ -1,34 +1,25 @@
 <!doctype html>
 <html lang="en">
   <head>
-
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
-    <title>Maciej Szulia | Mid-level Full-Stack Developer &amp; AI Engineer</title>
-    <meta name="description" content="Mid-level full-stack developer and AI engineer. Information systems, web applications and APIs in production, built and run with a team of AI agents. TypeScript, Next.js, Node.js, Linux, Docker, GitLab CI/CD." />
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Maciej Szulia",
-        "jobTitle": "Mid-level Full-Stack Developer & AI Engineer",
-        "url": "https://maciejszulia.github.io/",
-        "sameAs": [
-          "https://www.linkedin.com/in/maciej-szulia",
-          "https://github.com/maciejszulia",
-          "https://gitlab.com/maciejszulia",
-          "https://useme.com/pl/roles/contractor/maciej-szulia,706953/"
-        ],
-        "knowsAbout": ["TypeScript", "Next.js", "React", "Node.js", "AI agents", "Workflow automation", "Linux", "Docker", "GitLab CI/CD"],
-        "alumniOf": { "@type": "CollegeOrUniversity", "name": "University of Warmia and Mazury in Olsztyn" },
-        "knowsLanguage": ["pl", "en", "de"]
-      }
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      (function () {
+        var d = document.documentElement, t
+        d.classList.add('js')
+        try { t = localStorage.getItem('theme') } catch (e) {}
+        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+        d.dataset.theme = t
+        // If the app never starts, show the content without reveal animations.
+        setTimeout(function () { if (!d.classList.contains('ready')) d.classList.remove('js') }, 4000)
+      })()
     </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#0b0d12" />
+    <!--head-->
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><!--app--></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -1,111 +1,337 @@
-:root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+@import 'tailwindcss';
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/geist-mono';
+@import '@fontsource/instrument-serif/400.css';
+@import '@fontsource/instrument-serif/400-italic.css';
+@import 'lenis/dist/lenis.css';
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
+/* Dark is the default; [data-theme] comes from the inline script in index.html. */
+:root,
+:root[data-theme='dark'] {
+  --bg: oklch(0.16 0.01 260);
+  --card: oklch(0.2 0.012 260);
+  --line: oklch(0.3 0.015 260);
+  --fg: oklch(0.95 0.005 260);
+  --muted: oklch(0.72 0.01 260);
+  --accent: oklch(0.87 0.2 130);
+  --on-accent: oklch(0.16 0.01 260);
+  --dot: oklch(0.95 0.005 260 / 0.14);
+  color-scheme: dark;
+}
+:root[data-theme='light'] {
+  --bg: oklch(0.985 0.004 100);
+  --card: oklch(1 0 0);
+  --line: oklch(0.89 0.008 260);
+  --fg: oklch(0.22 0.01 260);
+  --muted: oklch(0.46 0.01 260);
+  --accent: oklch(0.48 0.14 145);
+  --on-accent: oklch(0.985 0.004 100);
+  --dot: oklch(0.22 0.01 260 / 0.12);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    --bg: oklch(0.985 0.004 100);
+    --card: oklch(1 0 0);
+    --line: oklch(0.89 0.008 260);
+    --fg: oklch(0.22 0.01 260);
+    --muted: oklch(0.46 0.01 260);
+    --accent: oklch(0.48 0.14 145);
+    --on-accent: oklch(0.985 0.004 100);
+    --dot: oklch(0.22 0.01 260 / 0.12);
+    color-scheme: light;
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
+@theme inline {
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-line: var(--line);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
+}
 
-  #social .button-icon {
-    filter: invert(1) brightness(2);
+@layer base {
+  html {
+    background: var(--bg);
+    color: var(--fg);
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    @apply font-sans antialiased;
+    background: var(--bg);
+    min-height: 100vh;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 6px;
   }
 }
 
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
+/* Page texture: dot grid with a radial mask, film grain on top. */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 75%);
+}
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.hero-glow {
+  background:
+    radial-gradient(60% 70% at 75% 20%, color-mix(in oklch, var(--accent) 22%, transparent), transparent 70%),
+    radial-gradient(50% 60% at 10% 80%, color-mix(in oklch, var(--accent) 10%, transparent), transparent 70%);
+}
+
+.hero-canvas {
+  mask-image: linear-gradient(to bottom, #000 55%, transparent);
+}
+
+.label {
+  @apply font-mono text-xs tracking-[0.18em] uppercase text-muted;
+}
+
+.card {
+  position: relative;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  isolation: isolate;
+}
+.card::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  opacity: var(--glow, 0);
+  transition: opacity 0.3s;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in oklch, var(--accent) 22%, transparent),
+    transparent 65%
+  );
+}
+
+.btn {
+  @apply inline-flex items-center gap-2 rounded-full border border-line px-5 py-3 text-sm font-medium transition-colors;
+}
+.btn:hover {
+  border-color: var(--accent);
+}
+.btn-accent {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
+}
+
+.pulse {
+  position: relative;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--accent);
+}
+.pulse::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--accent);
+  animation: pulse 2s ease-out infinite;
+}
+@keyframes pulse {
+  to {
+    transform: scale(3);
+    opacity: 0;
+  }
+}
+
+/* Marquee: pure CSS, the duplicate track is aria-hidden; hover pauses. */
+.marquee {
   display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
 }
-
-body {
-  margin: 0;
+.marquee-track {
+  display: flex;
+  flex-shrink: 0;
+  gap: 2.5rem;
+  padding-right: 2.5rem;
+  animation: marquee 40s linear infinite;
 }
-
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
 }
-
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
+@keyframes marquee {
+  to {
+    transform: translateX(-100%);
   }
 }
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
+
+/* Reveal: content is visible without JS; the head script adds .js first. */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.js .reveal.in {
+  opacity: 1;
+  transform: none;
+}
+.js .word {
+  display: inline-block;
+  animation: word-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i) * 90ms + 150ms);
+}
+@keyframes word-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.6em);
+    filter: blur(6px);
   }
 }
-p {
-  margin: 0;
+
+.giant {
+  font-size: clamp(4rem, 17vw, 18rem);
+  line-height: 0.8;
+  margin-bottom: -0.18em;
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+/* Theme switch: circular reveal driven from src/fx.tsx. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
 }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+  :root,
+  :root[data-theme] {
+    --bg: #fff;
+    --card: #fff;
+    --line: #ccc;
+    --fg: #111;
+    --muted: #444;
+    --accent: #2f6b2f;
+    --on-accent: #fff;
+  }
+  html {
+    font-size: 9px;
+  }
+  body {
+    font-size: 9.5pt;
+  }
+  h1 {
+    font-size: 30pt !important;
+    margin-top: 0.3rem !important;
+  }
+  h2 {
+    margin-bottom: 0.5rem !important;
+  }
+  h2 .font-serif,
+  #contact p.font-serif {
+    font-size: 15pt !important;
+  }
+  h3.font-serif,
+  #education li {
+    font-size: 12pt !important;
+  }
+  #top p.font-serif {
+    font-size: 12pt !important;
+    margin-top: 0.4rem !important;
+  }
+  #top > div {
+    padding: 0 !important;
+  }
+  #top p {
+    margin-top: 0.4rem !important;
+  }
+  li .font-serif.text-5xl {
+    font-size: 16pt !important;
+  }
+  .card {
+    padding: 0.5rem 0.7rem !important;
+    border-radius: 8px;
+  }
+  .card .mt-auto {
+    padding-top: 0.5rem !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .no-print,
+  .grain,
+  .backdrop,
+  .hero-glow,
+  canvas {
+    display: none !important;
+  }
+  .js .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  section {
+    padding-block: 0.6rem !important;
+    min-height: 0 !important;
+  }
+  .card {
+    break-inside: avoid;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+  a {
+    text-decoration: none;
+  }
 }

@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted (commit `bf2659a`; effect rewritten in `2002518`).
+Superseded by [ADR 0005](0005-prerendered-language-versions.md) on 2026-11-25: a script in `<head>` sets `data-theme` on `<html>` before the first paint. Previously accepted (commit `bf2659a`; effect rewritten in `2002518`).
 
 ## Context
 
