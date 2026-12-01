@@ -18,7 +18,7 @@ const expected = {
 test('the content is in the prerendered HTML', () => {
   for (const lang of ['en', 'pl']) {
     const t = text(page[lang])
-    for (const s of ['Maciej Szulia', expected[lang].role, 'AgroCamping', 'BEL-POL', 'Pakomat.pl', 'maciej.szulia@gmail.com', ...expected[lang].sections]) {
+    for (const s of ['Maciej Szulia', expected[lang].role, 'AgroCamping', 'CoreMedia', 'BEL-POL', 'Pakomat.pl', 'maciej.szulia@gmail.com', ...expected[lang].sections]) {
       assert.ok(t.includes(s), `${lang}: missing "${s}"`)
     }
     assert.match(page[lang], new RegExp(`<html lang="${lang}"`))

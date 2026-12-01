@@ -65,7 +65,7 @@ const en: Content = {
   role: 'Mid-level Full-Stack Developer & AI Engineer',
   manifesto: ['I write the requirements.', 'AI agents write the code.', 'I accept the result on tests.'],
   intro:
-    'That is how I built the agrocamping.eu booking website and the reception panel that a 40-bed accommodation business runs on: over 2,000 commits since July 2026. At university I wrote code by hand in Python, Java and C; the repositories are public.',
+    'That is how I built the agrocamping.eu booking website and the reception panel that a 40-bed accommodation business runs on: over 2,200 commits since July 2026. At university I wrote code by hand in Python, Java and C; the repositories are public.',
   availability: 'Poland; remote, hybrid or on-site; open to relocation',
   cta: { email: 'Email me', github: 'GitHub', pdf: 'Save as PDF' },
   nav: {
@@ -81,7 +81,7 @@ const en: Content = {
   switchTo: { lang: 'pl', label: 'PL', name: 'Polski' },
   themeLabel: 'Switch colour theme',
   facts: [
-    { value: 2000, group: true, suffix: '+', label: 'commits since July 2026' },
+    { value: 2200, group: true, suffix: '+', label: 'commits since July 2026' },
     { value: 2, group: false, suffix: '', label: 'products in production' },
     { value: 3, group: false, suffix: '', label: 'languages on the booking site (PL, EN, DE)' },
     { value: 2015, group: false, suffix: '', label: 'running the IT since' },
@@ -115,7 +115,7 @@ const en: Content = {
     {
       step: '03',
       title: 'Tests',
-      text: 'I accept the result on tests and release it: over 2,000 commits across both products since July 2026.',
+      text: 'I accept the result on tests and release it: over 2,200 commits across both products since July 2026.',
     },
   ],
   methodLink: 'Skills and diagrams of this workflow: claude-code-skills',
@@ -133,7 +133,7 @@ const en: Content = {
     {
       name: 'claude-code-skills',
       description:
-        'Eight Claude Code skills with diagrams: Markdown session memory, subagent team, drift check, lead handoff, README rules.',
+        'Nine Claude Code skills with diagrams: Markdown session memory, subagent team, drift check, lead handoff, README rules.',
     },
     {
       name: 'pullrequest-sandbox',
@@ -173,6 +173,14 @@ const en: Content = {
       place: 'Olsztyn',
       text: 'Run IT: requirements, AI agent coordination, acceptance and releases; guest service, settlements, statistical reports (GUS).',
       tech: '',
+    },
+    {
+      company: 'CoreMedia AG project (outsourced)',
+      role: 'Frontend Developer',
+      period: '08.2022 – 11.2023',
+      place: 'Remote',
+      text: 'Frontend for CoreMedia, a German enterprise CMS vendor.',
+      tech: 'HTML, SCSS, JavaScript, TypeScript, FreeMarker',
     },
     {
       company: 'BEL-POL Sp. z o.o. / P.H.U. BELFLOOR',
@@ -225,7 +233,7 @@ const pl: Content = {
   role: 'Full-stack developer poziomu mid i inżynier AI',
   manifesto: ['Piszę wymagania.', 'Agenci AI piszą kod.', 'Odbieram wynik na testach.'],
   intro:
-    'Tak zbudowałem serwis rezerwacji agrocamping.eu i panel recepcji, na którym pracuje obiekt na 40 miejsc noclegowych: ponad 2000 commitów od lipca 2026. Na studiach pisałem kod ręcznie w Pythonie, Javie i C; repozytoria są publiczne.',
+    'Tak zbudowałem serwis rezerwacji agrocamping.eu i panel recepcji, na którym pracuje obiekt na 40 miejsc noclegowych: ponad 2200 commitów od lipca 2026. Na studiach pisałem kod ręcznie w Pythonie, Javie i C; repozytoria są publiczne.',
   availability: 'Polska; praca zdalna, hybrydowa albo stacjonarna; gotowość do relokacji',
   cta: { email: 'Napisz e-mail', github: 'GitHub', pdf: 'Zapisz PDF' },
   nav: {
@@ -241,7 +249,7 @@ const pl: Content = {
   switchTo: { lang: 'en', label: 'EN', name: 'English' },
   themeLabel: 'Zmień motyw kolorów',
   facts: [
-    { value: 2000, group: true, suffix: '+', label: 'commitów od lipca 2026' },
+    { value: 2200, group: true, suffix: '+', label: 'commitów od lipca 2026' },
     { value: 2, group: false, suffix: '', label: 'produkty w produkcji' },
     { value: 3, group: false, suffix: '', label: 'języki serwisu rezerwacji (PL, EN, DE)' },
     { value: 2015, group: false, suffix: '', label: 'od tego roku prowadzę IT' },
@@ -275,7 +283,7 @@ const pl: Content = {
     {
       step: '03',
       title: 'Testy',
-      text: 'Wynik odbieram na testach i wydaję: ponad 2000 commitów w obu produktach od lipca 2026.',
+      text: 'Wynik odbieram na testach i wydaję: ponad 2200 commitów w obu produktach od lipca 2026.',
     },
   ],
   methodLink: 'Skille i diagramy tego sposobu pracy: claude-code-skills',
@@ -293,7 +301,7 @@ const pl: Content = {
     {
       name: 'claude-code-skills',
       description:
-        'Osiem skilli Claude Code z diagramami: pamięć sesji w Markdownie, zespół subagentów, kontrola odchyleń, przekazanie roli lidera, reguły README.',
+        'Dziewięć skilli Claude Code z diagramami: pamięć sesji w Markdownie, zespół subagentów, kontrola odchyleń, przekazanie roli lidera, reguły README.',
     },
     {
       name: 'pullrequest-sandbox',
@@ -333,6 +341,14 @@ const pl: Content = {
       place: 'Olsztyn',
       text: 'Prowadzę IT: wymagania, koordynacja agentów AI, odbiór i wydania; obsługa gości, rozliczenia, sprawozdania GUS.',
       tech: '',
+    },
+    {
+      company: 'CoreMedia AG (projekt w outsourcingu)',
+      role: 'Frontend Developer',
+      period: '08.2022 – 11.2023',
+      place: 'Zdalnie',
+      text: 'Frontend dla CoreMedia, niemieckiego producenta systemu CMS klasy enterprise.',
+      tech: 'HTML, SCSS, JavaScript, TypeScript, FreeMarker',
     },
     {
       company: 'BEL-POL Sp. z o.o. / P.H.U. BELFLOOR',
