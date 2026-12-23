@@ -1,5 +1,5 @@
 // Writes dist/index.html (en) and dist/pl/index.html (pl) with the full page in HTML.
-import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname } from 'node:path'
 
 const { render, CONTENT, EMAIL, LINKS, SITE } = await import('../dist-ssr/entry-server.js')
@@ -7,6 +7,13 @@ const template = await readFile('dist/index.html', 'utf8')
 if (!template.includes('<!--app-->') || !template.includes('<!--head-->')) throw new Error('template markers missing')
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+
+const assets = await readdir('dist/assets')
+const preload = (subset) => {
+  const file = assets.find((f) => f.startsWith(`overpass-${subset}-wght-normal`))
+  if (!file) throw new Error(`font subset missing: ${subset}`)
+  return `<link rel="preload" href="/assets/${file}" as="font" type="font/woff2" crossorigin />`
+}
 
 function head(c) {
   const url = SITE + c.path
@@ -18,11 +25,12 @@ function head(c) {
     url,
     email: `mailto:${EMAIL}`,
     sameAs: [LINKS.linkedin, LINKS.github, LINKS.gitlab],
-    alumniOf: { '@type': 'CollegeOrUniversity', name: 'University of Warmia and Mazury in Olsztyn' },
     knowsLanguage: ['pl', 'en', 'de'],
   }
   return [
     `<title>${esc(c.title)}</title>`,
+    preload('latin'),
+    ...(c.lang === 'pl' ? [preload('latin-ext')] : []),
     `<meta name="description" content="${esc(c.description)}" />`,
     `<link rel="canonical" href="${url}" />`,
     `<link rel="alternate" hreflang="en" href="${SITE}/" />`,

@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted (2026-11-25). Supersedes [ADR 0002](0002-vite-react-typescript-spa.md) and [ADR 0004](0004-theme-class-and-localstorage.md).
+Accepted (2026-11-25). Amended on 2026-12-23 by [ADR 0009](0009-static-page-with-one-small-script.md): the pages are still prerendered, but the client does not hydrate them and there is one theme. Supersedes [ADR 0002](0002-vite-react-typescript-spa.md) and [ADR 0004](0004-theme-class-and-localstorage.md).
 
 ## Context
 

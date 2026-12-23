@@ -3,23 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <script>
-      (function () {
-        var d = document.documentElement, t
-        d.classList.add('js')
-        try { t = localStorage.getItem('theme') } catch (e) {}
-        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
-        d.dataset.theme = t
-        // If the app never starts, show the content without reveal animations.
-        setTimeout(function () { if (!d.classList.contains('ready')) d.classList.remove('js') }, 4000)
-      })()
-    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="theme-color" content="#0b0d12" />
+    <meta name="theme-color" content="#0a4c9c" />
     <!--head-->
   </head>
   <body>
     <div id="root"><!--app--></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

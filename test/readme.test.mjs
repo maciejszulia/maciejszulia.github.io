@@ -8,10 +8,10 @@ const readme = readFileSync('README.md', 'utf8')
 test('README: the language versions it names are the prerendered pages', () => {
   assert.match(readme, /English \(`\/`\) and Polish \(`\/pl\/`\)/)
   assert.ok(existsSync('dist/index.html') && existsSync('dist/pl/index.html'))
-  assert.match(readFileSync('src/content.ts', 'utf8'), /export const CONTENT: Record<Lang, Content> = \{ en, pl \}/)
 })
 
-test('README: the WebGL width threshold matches the code', () => {
-  assert.match(readme, /at least 900px wide/)
-  assert.match(readFileSync('src/fx.tsx', 'utf8'), /\(min-width: 900px\) and \(hover: hover\)/)
+test('README: every file it names exists', () => {
+  const paths = [...readme.matchAll(/`((?:src|scripts|test|docs|public|\.github)\/[\w./-]+)`/g)].map((m) => m[1])
+  assert.ok(paths.length > 0)
+  for (const p of paths) assert.ok(existsSync(p), p)
 })

@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted (2026-11-25).
+Superseded on 2026-12-23 by [ADR 0009](0009-static-page-with-one-small-script.md). Accepted on 2026-11-25.
 
 ## Context
 

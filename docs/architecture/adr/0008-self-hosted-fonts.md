@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted (2026-11-25).
+Accepted (2026-11-25). Amended on 2026-12-23 by [ADR 0009](0009-static-page-with-one-small-script.md): Overpass Variable replaces the three typefaces; the fonts are still served from the site.
 
 ## Context
 
