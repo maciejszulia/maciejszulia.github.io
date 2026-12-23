@@ -166,8 +166,8 @@ const pl: Content = {
   history: {
     intro: 'Zanim zbudowałem systemy opisane na tej stronie, pracowałem w tych firmach:',
     jobs: [
-      { company: 'BEL-POL', text: 'Sklep internetowy i bazy danych (PrestaShop, PHP, MySQL), od lutego do października 2022' },
-      { company: 'Pakomat.pl', text: 'Sklep internetowy i bazy danych (PrestaShop, InsERT Sello), od stycznia do października 2020' },
+      { company: 'BEL-POL', text: 'Sklep internetowy, bazy danych i DevOps (PrestaShop, PHP, MySQL), od lutego do października 2022' },
+      { company: 'Pakomat.pl', text: 'Sklep internetowy, bazy danych i DevOps (PrestaShop, InsERT Sello), od stycznia do października 2020' },
     ],
   },
   contact: {
@@ -291,8 +291,8 @@ const en: Content = {
   history: {
     intro: 'Before I built the systems on this page, I worked for these companies:',
     jobs: [
-      { company: 'BEL-POL', text: 'Online shop and databases (PrestaShop, PHP, MySQL), February to October 2022' },
-      { company: 'Pakomat.pl', text: 'Online shop and databases (PrestaShop, InsERT Sello), January to October 2020' },
+      { company: 'BEL-POL', text: 'Online shop, databases and DevOps (PrestaShop, PHP, MySQL), February to October 2022' },
+      { company: 'Pakomat.pl', text: 'Online shop, databases and DevOps (PrestaShop, InsERT Sello), January to October 2020' },
     ],
   },
   contact: {
