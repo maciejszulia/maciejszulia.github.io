@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { EMAIL, LINKS, type Content, type SectionId, type Tool } from './content.ts'
 
-const NAV: SectionId[] = ['systems', 'offer', 'tools', 'contact']
+const NAV: SectionId[] = ['systems', 'offer', 'tools', 'history', 'contact']
 
 function Section({ id, c, children }: { id: SectionId; c: Content; children: ReactNode }) {
   return (
@@ -144,6 +144,18 @@ export default function App({ c }: { c: Content }) {
           </h3>
           <p>{c.tools.more.intro}</p>
           <Tools items={c.tools.more.items} />
+        </Section>
+
+        <Section id="history" c={c}>
+          <p className="intro">{c.history.intro}</p>
+          <dl className="tools">
+            {c.history.jobs.map((j) => (
+              <div key={j.company}>
+                <dt>{j.company}</dt>
+                <dd>{j.text}</dd>
+              </div>
+            ))}
+          </dl>
         </Section>
 
         <Section id="contact" c={c}>

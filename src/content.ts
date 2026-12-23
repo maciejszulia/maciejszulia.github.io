@@ -12,7 +12,7 @@ export const LINKS = {
   siteRepo: 'https://github.com/maciejszulia/maciejszulia.github.io',
 }
 
-export type SectionId = 'systems' | 'offer' | 'tools' | 'contact'
+export type SectionId = 'systems' | 'offer' | 'tools' | 'history' | 'contact'
 
 export type Tool = { name: string; href: string; text: string }
 type Shot = { src: string; width: number; height: number; alt: string; note: string }
@@ -45,6 +45,7 @@ export type Content = {
   systems: { name: string; link?: { href: string; label: string }; text: string[]; shot: Shot }[]
   offer: { columns: [string, string, string]; rows: { now: string; then: string; proof: string; href?: string }[] }
   tools: { intro: string; items: Tool[]; more: { title: string; intro: string; items: Tool[] } }
+  history: { intro: string; jobs: { company: string; text: string }[] }
   contact: { text: string; languages: string }
   footer: { place: string; source: string; built: string }
 }
@@ -61,7 +62,7 @@ const pl: Content = {
   role: 'Inżynier systemów informatycznych i AI',
   skip: 'Przejdź do treści',
   navLabel: 'Działy strony',
-  nav: { systems: 'Systemy', offer: 'Dla firm', tools: 'Narzędzia', contact: 'Kontakt' },
+  nav: { systems: 'Systemy', offer: 'Dla firm', tools: 'Narzędzia', history: 'Doświadczenie', contact: 'Kontakt' },
   switchTo: { lang: 'en', path: '/', name: 'English' },
   headline: 'Buduję systemy, które prowadzą firmie rezerwacje, pocztę i rozliczenia',
   lead: 'Jeden z nich pracuje na rodzinnym kempingu nad jeziorem Ukiel w Olsztynie. Tablica pokazuje, co robi w ciągu doby.',
@@ -90,6 +91,7 @@ const pl: Content = {
     systems: 'Systemy, które już pracują',
     offer: 'Co mogę zrobić w Twojej firmie',
     tools: 'Narzędzia do pracy z agentami AI',
+    history: 'Doświadczenie',
     contact: 'Kontakt',
   },
   systems: [
@@ -161,6 +163,13 @@ const pl: Content = {
       ],
     },
   },
+  history: {
+    intro: 'Zanim zbudowałem systemy opisane na tej stronie, pracowałem w tych firmach:',
+    jobs: [
+      { company: 'BEL-POL', text: 'Data Engineer i DevOps, od lutego do października 2022' },
+      { company: 'Pakomat.pl', text: 'Data Engineer i DevOps, od stycznia do października 2020' },
+    ],
+  },
   contact: {
     text: 'Napisz, co w Twojej firmie ktoś robi ręcznie i jak często. Odpiszę, co da się zautomatyzować i od czego zacząć.',
     languages: 'Piszę po polsku, angielsku i niemiecku.',
@@ -178,7 +187,7 @@ const en: Content = {
   role: 'Information systems & AI Engineer',
   skip: 'Skip to content',
   navLabel: 'Page sections',
-  nav: { systems: 'Systems', offer: 'For companies', tools: 'Tools', contact: 'Contact' },
+  nav: { systems: 'Systems', offer: 'For companies', tools: 'Tools', history: 'Experience', contact: 'Contact' },
   switchTo: { lang: 'pl', path: '/pl/', name: 'Polski' },
   headline: 'I build systems that run a company’s bookings, mail and billing',
   lead: 'One of them works at a family campsite by Lake Ukiel in Olsztyn, Poland. The board shows what it does in a day.',
@@ -207,6 +216,7 @@ const en: Content = {
     systems: 'Systems already at work',
     offer: 'What I can do in your company',
     tools: 'Tools for working with AI agents',
+    history: 'Experience',
     contact: 'Contact',
   },
   systems: [
@@ -277,6 +287,13 @@ const en: Content = {
         { name: 'allensteinrouter', href: `${LINKS.allenstein}/allensteinrouter`, text: 'Gives one local address for several AI model providers, so that a program does not depend on one company.' },
       ],
     },
+  },
+  history: {
+    intro: 'Before I built the systems on this page, I worked for these companies:',
+    jobs: [
+      { company: 'BEL-POL', text: 'Data Engineer and DevOps, February to October 2022' },
+      { company: 'Pakomat.pl', text: 'Data Engineer and DevOps, January to October 2020' },
+    ],
   },
   contact: {
     text: 'Tell me what someone in your company does by hand and how often. I will write back with what can be automated and where to start.',

@@ -14,11 +14,11 @@ const files = (dir) => readdirSync(dir).flatMap((f) => (statSync(join(dir, f)).i
 const expected = {
   en: {
     role: 'Information systems & AI Engineer',
-    headings: ['A day of the campsite system', 'Systems already at work', 'What I can do in your company', 'Tools for working with AI agents', 'Contact'],
+    headings: ['A day of the campsite system', 'Systems already at work', 'What I can do in your company', 'Tools for working with AI agents', 'Experience', 'Contact'],
   },
   pl: {
     role: 'Inżynier systemów informatycznych i AI',
-    headings: ['Doba systemu na kempingu', 'Systemy, które już pracują', 'Co mogę zrobić w Twojej firmie', 'Narzędzia do pracy z agentami AI', 'Kontakt'],
+    headings: ['Doba systemu na kempingu', 'Systemy, które już pracują', 'Co mogę zrobić w Twojej firmie', 'Narzędzia do pracy z agentami AI', 'Doświadczenie', 'Kontakt'],
   },
 }
 
