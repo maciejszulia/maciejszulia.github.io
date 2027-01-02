@@ -53,3 +53,5 @@ The site uses TypeScript, React 19 as a build-time template language, Vite, plai
 ## License and author
 
 Author: Maciej Szulia. The repository has no license file, so no license is granted.
+
+Support the project (voluntary): [wallet addresses](https://maciejszulia.github.io/wallets/).
